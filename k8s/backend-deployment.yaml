@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meditrack-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meditrack-backend
+  template:
+    metadata:
+      labels:
+        app: meditrack-backend
+    spec:
+      containers:
+        - name: backend
+          image: meditrack-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
+            - name: JWT_SECRET
+              value: "your_jwt_secret_here"

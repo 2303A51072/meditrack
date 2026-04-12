@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meditrack-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meditrack-frontend
+  template:
+    metadata:
+      labels:
+        app: meditrack-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: meditrack-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: HOST
+              value: "0.0.0.0"
+            - name: NEXT_PUBLIC_API_URL
+              value: "http://meditrack-backend:5000"
